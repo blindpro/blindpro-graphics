@@ -1,0 +1,58 @@
+class position
+{
+int x;
+int y;
+position(int x, int y)
+{
+this.x = x;
+this.y = y;
+}
+position()
+{
+x = 0;
+y = 0;
+}
+}
+namespace positions
+{
+position top_left()
+{
+position top_left(0,0);
+return top_left;
+}
+position top_center()
+{
+position top_center(get_window_width()/2,0);
+return top_center;
+}
+position top_right()
+{
+position top_right(get_window_width(),0);
+return top_right;
+}
+position center()
+{
+position center(get_window_width()/2,get_window_height()/2);
+return center;
+}
+position bottom_left()
+{
+position bottom_left(0,get_window_height());
+return bottom_left;
+}
+position bottom_center()
+{
+position bottom_center(get_window_width()/2,get_window_height());
+return bottom_center;
+}
+position bottom_right()
+{
+position bottom_right(get_window_width(),get_window_height());
+return bottom_right;
+}
+position message_area()
+{
+position message_area(10,10);
+return message_area;
+}
+}

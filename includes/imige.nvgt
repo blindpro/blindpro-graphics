@@ -1,0 +1,16 @@
+class imige
+{
+string name;
+string path;
+graphic@ gfx;
+imige(string name, string path, graphic@ g)
+{
+this.name = name;
+this.path = path;
+@gfx = @g;
+}
+imige()
+{
+name = "none";
+}
+}

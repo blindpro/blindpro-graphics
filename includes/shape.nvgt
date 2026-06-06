@@ -1,0 +1,115 @@
+#include"color.nvgt"
+class shape
+{
+string type;
+color shape_color;
+bool filled = true;
+shape(color c, string type, bool filled)
+{
+this.shape_color = c;
+this.type = type;
+this.filled = filled;
+}
+}
+class rectangle: shape
+{
+int w;
+int h;
+rectangle(color c, int w, int h, bool filled)
+{
+super(c,"rectangle",filled);
+this.w = w;
+this.h = h;
+}
+rectangle()
+{
+super(colors::white,"blank",true);
+w = 0;
+h = 0;
+}
+}
+class cirkle: shape
+{
+int radius;
+cirkle(color c, int radius)
+{
+super(c,"cirkle",true);
+this.radius = radius;
+}
+cirkle()
+{
+super(colors::white,"blank",true);
+this.radius = 0;
+}
+}
+class line: shape
+{
+int x;
+int y;
+int x2;
+int y2;
+line(color c, int x,int y, int x2, int y2)
+{
+super(c,"line",true);
+this.x = x;
+this.y = y;
+this.x2 = x2;
+this.y2 = y2;
+}
+line()
+{
+super(colors::white,"line",true);
+}
+}
+namespace shapes
+{
+rectangle button(color c)
+{
+rectangle r(c,200,50,true);
+return r;
+}
+rectangle panel(color c)
+{
+rectangle r(c,300 ,150,true);
+return r;
+}
+rectangle box(color c)
+{
+rectangle r(c,150,80,true);
+return r;
+}
+rectangle small_box(color c)
+{
+rectangle r(c,100,40,true);
+return r;
+}
+cirkle cirkle(color c)
+{
+cirkle cirk(c,15);
+return cirk;
+}
+cirkle marker(color c)
+{
+cirkle cirk(c,10);
+return cirk;
+}
+line horizontal_line(color c, int length = 100)
+{
+line l(c, 0, 0, length, 0);
+return l;
+}
+line vertical_line(color c, int length = 100)
+{
+line l(c, 0, 0, 0, length);
+return l;
+}
+line diagonal_down(color c, int length = 100)
+    {
+line l(c, 0, 0, length, length);
+return l;
+}
+    line diagonal_up(color c, int length = 100)
+{
+line l(c, 0, length, length, 0);return l;
+}
+}

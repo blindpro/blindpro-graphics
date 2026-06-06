@@ -1,0 +1,50 @@
+#include"imige.nvgt"
+#include"position.nvgt"
+class file_renderer
+{
+game_window@ win;
+dictionary imiges;
+file_renderer()
+{
+@win = get_window();
+}
+bool load(string name, string path)
+{
+if(!file_exists(path))
+{
+return false;
+}
+imige i(name,path,load_png(path));
+imiges.set(name,i);
+return true;
+}
+bool draw(string name, position p)
+{
+if(!imiges.exists(name))
+{
+return false;
+}
+imige i;
+imiges.get(name,i);
+win.render_graphic(i.gfx,p.x,p.y);
+return true;
+}
+bool render(string filename, position p)
+{
+if(!file_exists(filename))
+{
+return false;
+}
+win.render_graphic(load_png(filename),p.x,p.y);
+return true;
+}
+bool draw_custum(string filename, int x, int y)
+{
+if(!file_exists(filename))
+{
+return false;
+}
+win.render_graphic(load_png(filename),x,y);
+return true;
+}
+}

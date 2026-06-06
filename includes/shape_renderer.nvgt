@@ -1,0 +1,31 @@
+#include"shape.nvgt"
+#include"position.nvgt"
+#include"color.nvgt"
+class shape_renderer
+{
+game_window@ win;
+shape_renderer()
+{
+@win = get_window();
+}
+bool present()
+{
+return win.present();
+}
+void draw_rectangle(rectangle r, position p)
+{
+win.draw_rect(p.x,p.y,r.w,r.h,r.shape_color.r,r.shape_color.g,r.shape_color.b,r.filled);
+}
+void draw_cirkle(cirkle c, position p)
+{
+win.draw_circle(p.x,p.y,c.radius,c.shape_color.r,c.shape_color.g,c.shape_color.b,c.filled);
+}
+void draw_line(line l)
+{
+win.draw_line(l.x,l.x2,l.y,l.y2,l.shape_color.r,l.shape_color.g,l.shape_color.b);
+}
+void clear(color c)
+{
+win.clear(c.r,c.g,c.b);
+}
+}

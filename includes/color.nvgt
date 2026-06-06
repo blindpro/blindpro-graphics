@@ -1,0 +1,36 @@
+class color
+{
+int r;
+int g;
+int b;
+color(int r, int g, int b)
+{
+this.r = r;
+this.g = g;
+this.b = b;
+}
+color()
+{
+r = 255;
+g = 255;
+b = 255;
+}
+}
+namespace colors
+{
+color black(18,18,18);
+color white(240 ,240 ,240);
+color red(200, 70, 70);
+color green(70, 170, 90);
+color blue(70 ,120 ,200);
+color yellow(220 ,200 ,80);
+color background(20, 20, 20);
+color text(230, 230, 230);
+color disabled(100, 100, 100);
+color highlight(90, 140, 220);
+color selection(100 ,160 ,255);
+color success(80, 180, 120);
+color warning(220, 170, 70);
+color error(200, 80, 80);
+color info(100, 160, 220);
+}

@@ -1,0 +1,48 @@
+#include"color.nvgt"
+#include"position.nvgt"
+class text_renderer
+{
+game_window@ win;
+color default_color;
+position default_position;
+text_renderer()
+{
+@win = get_window();
+}
+void update()
+{
+win.present();
+}
+void set_default_color(color c)
+{
+default_color = c;
+}
+void set_default_position(position p)
+{
+default_position = p;
+}
+void draw(string text, position p, color c)
+{
+win.draw_text(text,p.x,p.y,c.r,c.g,c.b);
+}
+void draw(string text, position p)
+{
+win.draw_text(text,p.x,p.y,default_color.r,default_color.g,default_color.b);
+}
+void draw(string text, color c)
+{
+win.draw_text(text,default_position.x,default_position.y,c.r,c.g,c.b);
+}
+void draw(string text)
+{
+win.draw_text(text,default_position.x,default_position.y,default_color.r,default_color.g,default_color.b);
+}
+void draw_text_custum(string text, int x, int y, int r, int g, int b)
+{
+win.draw_text(text,x,y,r,g,b);
+}
+void clear()
+{
+win.clear(colors::white.r,colors::white.g,colors::white.b);
+}
+}
